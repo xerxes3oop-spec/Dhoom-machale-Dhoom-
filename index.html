@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffb3d9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 80px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .cat {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .cat-face {
+            width: 100%;
+            height: 100%;
+            background: #f4a460;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .cat-ear-left {
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 30px solid #f4a460;
+            position: absolute;
+            top: -15px;
+            left: 15px;
+        }
+
+        .cat-ear-right {
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 30px solid #f4a460;
+            position: absolute;
+            top: -15px;
+            right: 15px;
+        }
+
+        .cat-eye {
+            width: 10px;
+            height: 10px;
+            background: black;
+            border-radius: 50%;
+            position: absolute;
+            top: 40px;
+        }
+
+        .cat-eye-left {
+            left: 30px;
+        }
+
+        .cat-eye-right {
+            right: 30px;
+        }
+
+        .cat-nose {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid #ff69b4;
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .heart {
+            width: 40px;
+            height: 40px;
+            background: #ff4081;
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            transform: rotate(-45deg);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .heart::before {
+            content: "";
+            width: 40px;
+            height: 40px;
+            background: #ff4081;
+            position: absolute;
+            border-radius: 50%;
+            top: 0;
+            left: -20px;
+        }
+
+        .heart::after {
+            content: "";
+            width: 40px;
+            height: 40px;
+            background: #ff4081;
+            position: absolute;
+            border-radius: 50%;
+            top: -20px;
+            left: 0;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            min-height: 60px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+        }
+
+        .btn-no {
+            background: #ff4081;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+        }
+
+        .btn-no:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.4);
+        }
+
+        .btn-yes {
+            background: transparent;
+            color: #666;
+            border: 2px solid #ddd;
+            opacity: 1;
+            pointer-events: none;
+        }
+
+        .btn-yes.hidden {
+            opacity: 0;
+        }
+
+        .note {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 15px;
+            font-size: 1.2em;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="cat">
+            <div class="cat-face">
+                <div class="cat-ear-left"></div>
+                <div class="cat-ear-right"></div>
+                <div class="cat-eye cat-eye-left"></div>
+                <div class="cat-eye cat-eye-right"></div>
+                <div class="cat-nose"></div>
+            </div>
+            <div class="heart"></div>
+        </div>
+        
+        <h1>nirali will you be my valentine?</h1>
+        
+        <div class="buttons">
+            <button class="btn btn-no">No</button>
+            <button class="btn btn-yes">Yes</button>
+        </div>
+        
+        <p class="note">"Yes" seems a bit shy 😈</p>
+        
+        <div class="success-message" id="successMessage">
+            💖 Aww, maybe next time! 💖
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.querySelector('.btn-no');
+        const yesBtn = document.querySelector('.btn-yes');
+        const successMessage = document.getElementById('successMessage');
+        const card = document.querySelector('.card');
+        let isHidden = false;
+
+        // Make Yes button appear and disappear
+        setInterval(() => {
+            isHidden = !isHidden;
+            if (isHidden) {
+                yesBtn.classList.add('hidden');
+            } else {
+                yesBtn.classList.remove('hidden');
+            }
+        }, 800);
+
+        noBtn.addEventListener('click', function() {
+            // Hide buttons and question
+            document.querySelector('.buttons').style.display = 'none';
+            document.querySelector('h1').style.display = 'none';
+            document.querySelector('.note').style.display = 'none';
+            
+            // Show success message
+            successMessage.classList.add('show');
+            
+            // Add some confetti effect
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const colors = ['#ff4081', '#ff69b4', '#ffc0cb', '#ff1493', '#c71585'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '1000';
+                    document.body.appendChild(confetti);
+                    
+                    let pos = -10;
+                    let angle = Math.random() * 360;
+                    const fallSpeed = 2 + Math.random() * 3;
+                    
+                    const interval = setInterval(() => {
+                        pos += fallSpeed;
+                        angle += 5;
+                        confetti.style.top = pos + 'px';
+                        confetti.style.transform = `rotate(${angle}deg)`;
+                        
+                        if (pos > window.innerHeight) {
+                            clearInterval(interval);
+                            confetti.remove();
+                        }
+                    }, 20);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
